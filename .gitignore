@@ -1,0 +1,9 @@
+/.venv/
+/.cache/
+/.models/
+/.tmp/
+/.work/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
