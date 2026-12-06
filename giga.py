@@ -27,9 +27,9 @@ def transcribe(source: Path, workdir: Path) -> str:
     except OSError:
         shutil.copy2(binary, alias)
     previous_path = os.environ.get('PATH', '')
-    os.environ['PATH'] = str(workdir) + os.pathsep + previous_path
     models = ROOT / '.models'
     models.mkdir(exist_ok=True)
+    os.environ['PATH'] = str(workdir) + os.pathsep + previous_path
     try:
         print('Загрузка модели определения речи…', file=sys.stderr)
         gigaam.load_model('vad', device='cpu', download_root=str(models))
@@ -63,13 +63,14 @@ def main(argv=None) -> int:
             stream.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description='GigaAM v3: медиафайл → UTF-8 TXT.')
     parser.add_argument('input', type=Path, help='аудио- или видеофайл')
-    source = parser.parse_args(argv).input.expanduser().absolute()
-    output = source.with_suffix('.txt')
+    argument = parser.parse_args(argv).input
     try:
+        source = argument.expanduser().absolute()
         if not source.is_file() or source.stat().st_size == 0:
             raise ValueError(f'Файл не найден или пуст: {source}')
         if source.suffix.lower() in {'.part', '.ytdl', '.tmp', '.download', '.crdownload'}:
             raise ValueError('Файл ещё скачивается.')
+        output = source.with_suffix('.txt')
         if os.path.lexists(output):
             raise FileExistsError(f'Результат уже существует: {output}')
         scratch = ROOT / '.tmp'

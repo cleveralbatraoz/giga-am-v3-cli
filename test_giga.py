@@ -39,6 +39,11 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.output.read_text(encoding='utf-8'), 'Ручные исправления')
         self.assertIn('существует', self.stderr.getvalue())
 
+    def test_invalid_input_paths_report_an_error(self):
+        for path in (Path('/').anchor, '~giga-no-such-user/media'):
+            with self.subTest(path=path):
+                self.assertEqual(giga.main([path]), 1)
+
     def test_partial_download_is_rejected(self):
         incomplete = self.root / 'lecture.mp4.part'
         incomplete.write_bytes(b'partial')
