@@ -1,0 +1,21 @@
+[project]
+name = "giga-cli"
+version = "0.1.0"
+description = "Minimal local GigaAM v3 transcription CLI"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "gigaam[torch] @ git+https://github.com/salute-developers/GigaAM.git@e9bbf2e773eedd217c6f0d3b89b9728c41332b7d",
+    "torch==2.9.1",
+    "torchaudio==2.9.1",
+    "imageio-ffmpeg==0.6.0",
+]
+
+[project.scripts]
+giga = "giga:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["giga"]
