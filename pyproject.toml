@@ -1,5 +1,5 @@
 [project]
-name = "giga-cli"
+name = "giga-am-v3-cli"
 version = "0.1.0"
 description = "Minimal local GigaAM v3 transcription CLI"
 requires-python = ">=3.10,<3.14"
@@ -11,11 +11,11 @@ dependencies = [
 ]
 
 [project.scripts]
-giga = "giga:main"
+giga-am-v3-cli = "giga_am_v3_cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["giga"]
+py-modules = ["giga_am_v3_cli"]

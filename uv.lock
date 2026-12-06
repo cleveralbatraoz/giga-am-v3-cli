@@ -142,7 +142,7 @@ wheels = [
 ]
 
 [[package]]
-name = "giga-cli"
+name = "giga-am-v3-cli"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
