@@ -150,6 +150,7 @@ dependencies = [
     { name = "imageio-ffmpeg" },
     { name = "torch" },
     { name = "torchaudio" },
+    { name = "tqdm" },
 ]
 
 [package.metadata]
@@ -158,6 +159,7 @@ requires-dist = [
     { name = "imageio-ffmpeg", specifier = "==0.6.0" },
     { name = "torch", specifier = "==2.9.1" },
     { name = "torchaudio", specifier = "==2.9.1" },
+    { name = "tqdm", specifier = "==4.70.1" },
 ]
 
 [[package]]

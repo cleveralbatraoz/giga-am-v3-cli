@@ -17,6 +17,7 @@ def transcribe(source: Path, workdir: Path) -> str:
     import soundfile
     import torch
     from gigaam.vad_utils import segment_audio_file
+    from tqdm import tqdm
 
     # Upstream invokes "ffmpeg" by name. Expose the pip-bundled executable
     # inside this run's temporary directory, including on Windows.
@@ -48,10 +49,11 @@ def transcribe(source: Path, workdir: Path) -> str:
         )
         texts = []
         chunk = workdir / 'chunk.wav'
-        for index, segment in enumerate(segments, 1):
-            soundfile.write(str(chunk), segment.numpy(), 16000, subtype='FLOAT')
-            texts.append(model.transcribe(str(chunk)).text.strip())
-            print(f'Распознано фрагментов: {index}/{len(segments)}', file=sys.stderr)
+        with tqdm(segments, desc='Распознавание', unit='фрагм.',
+                  dynamic_ncols=True, file=sys.stderr) as progress:
+            for segment in progress:
+                soundfile.write(str(chunk), segment.numpy(), 16000, subtype='FLOAT')
+                texts.append(model.transcribe(str(chunk)).text.strip())
         return ' '.join(text for text in texts if text)
     finally:
         os.environ['PATH'] = previous_path
